@@ -1102,8 +1102,10 @@ async function requestCollection(button) {
     await load();
     if (result.publication?.status === 'failed') {
       window.alert(`수집은 완료됐지만 공개 페이지 발행에 실패했습니다. ${result.publication.error}`);
+    } else if (result.publication?.reason === 'collection_not_complete') {
+      window.alert('공개 소스 수집이 완료되지 않아 공개 페이지에는 발행하지 않았습니다. 소스 상태를 확인한 뒤 다시 수집하세요.');
     } else if (result.status !== 'ok') {
-      window.alert('일부 소스 수집이 실패해 공개 페이지에는 발행하지 않았습니다. 소스 상태를 확인한 뒤 다시 수집하세요.');
+      window.alert('일부 소스 수집이 실패했습니다. 소스 상태를 확인한 뒤 다시 수집하세요.');
     }
   }
   catch (error) { window.alert(`수집을 시작하지 못했습니다. ${error.message}`); }

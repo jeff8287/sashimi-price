@@ -703,11 +703,12 @@ function createDetailRow(offer, { showItem = false } = {}) {
   price.className = 'detail-price';
   price.textContent = offer.availability === 'needs_review' ? '원/kg 미확정' : `${won.format(offer.price_krw_per_kg)}원`;
   const postUrl = sourcePostUrl(offer);
-  if (postUrl) {
-    const source = document.createElement('a');
-    source.className = 'detail-source'; source.href = postUrl; source.target = '_blank'; source.rel = 'noreferrer'; source.textContent = '게시글';
-    row.append(conditions, price, source);
-  } else row.append(conditions, price);
+  // A BAND offer links to its post. A KakaoTalk post has no address, so its offer is only labelled.
+  const source = document.createElement(postUrl ? 'a' : 'span');
+  source.className = 'detail-source';
+  source.textContent = postUrl ? '게시글' : sourceBadgeLabel(sourceInfo(offer.sources));
+  if (postUrl) { source.href = postUrl; source.target = '_blank'; source.rel = 'noreferrer'; }
+  row.append(conditions, price, source);
   return row;
 }
 
